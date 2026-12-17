@@ -98,6 +98,16 @@ Public Module SelfTestRunner
             Check("参加者0人でも進行で例外なし",
                   Not SessionEngine.NextTurn(empty) AndAlso Not SessionEngine.PrevTurn(empty) AndAlso
                   SessionEngine.CurrentParticipant(empty) Is Nothing, "")
+            ' 自社広告バナー: 項目検証
+            Dim adItems = HouseAds.CommonItems()
+            Check("自社広告: 共通項目が1件以上", adItems.Count >= 1, adItems.Count & "件")
+            Check("自社広告: 全項目がhttpsで文面あり", HouseAds.Validate(adItems).Count = 0,
+                  String.Join(";", HouseAds.Validate(adItems)))
+            Check("自社広告: 空リストはエラー",
+                  HouseAds.Validate(New List(Of HouseAdItem)()).Count = 1, "")
+            Check("自社広告: http URLはエラー",
+                  HouseAds.Validate(New List(Of HouseAdItem) From {
+                      New HouseAdItem("x", "http://example.com/")}).Count = 1, "")
         Catch ex As Exception
             Check("例外なし", False, ex.Message)
         End Try

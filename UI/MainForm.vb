@@ -93,8 +93,12 @@ Public Class MainForm
         right.Controls.Add(BuildMemoGroup())
         split.Panel2.Controls.Add(right)
 
+        Dim adItems = HouseAds.CommonItems()
+        adItems.Insert(0, New HouseAdItem("有料版では参加者無制限・敵テンプレート・Markdown記録・状態異常カウントダウンが使えます(980円・買い切り・広告なし) BOOTHで見る", "https://yuta-vtuber.booth.pm/"))
+        Dim adBanner As New HouseAdBanner(adItems)
         Controls.Add(split)
         Controls.Add(_status)
+        Controls.Add(adBanner)
         Controls.Add(toolbar)
         Controls.Add(note)
         AddHandler Shown, Sub(s, e) split.SplitterDistance = 650

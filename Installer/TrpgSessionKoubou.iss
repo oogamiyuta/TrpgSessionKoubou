@@ -1,7 +1,7 @@
 ; TRPGセッション進行工房(無料版) Inno Setup スクリプト
 ; 先に build.ps1 で publish\ を作ってからコンパイルする。.NET 10 Desktop Runtime (x64) が必要。
 #define MyAppName "TRPGセッション進行工房(無料版)"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.1.0"
 #define MyAppExeName "TrpgSessionKoubou.exe"
 #define MyAppPublisher "oogamiyuta"
 [Setup]
